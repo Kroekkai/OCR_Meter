@@ -9,8 +9,7 @@ from app.external_push import external_push_sweep_loop
 from app.grouping import group_sweep_loop
 from app.ocr_requeue import ocr_requeue_loop
 from app.prefix_middleware import StripPathPrefixMiddleware
-from app.routers import admin_users, auth_routes, deletions, device_config, health, images, meters, ocr_jobs
-
+from app.routers import admin_users, auth_routes, device_config, health, images, meters, ocr_jobs, simple_items
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -68,7 +67,7 @@ app.include_router(meters.router)
 # "/admin/device-config/{meter_id}" are both brand-new path prefixes
 # nothing else in this API uses, so include order doesn't matter here.
 app.include_router(device_config.router)
-
+app.include_router(simple_items.router)
 # Strips BASE_PATH_PREFIX (e.g. "/iot") from the incoming request path
 # before routing, if present. No-op if the proxy already strips it, or if
 # base_path_prefix is "" — see app/prefix_middleware.py.
