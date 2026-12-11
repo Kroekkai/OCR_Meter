@@ -9,7 +9,7 @@ from app.external_push import external_push_sweep_loop
 from app.grouping import group_sweep_loop
 from app.ocr_requeue import ocr_requeue_loop
 from app.prefix_middleware import StripPathPrefixMiddleware
-from app.routers import admin_users, auth_routes, device_config, health, images, meters, ocr_jobs, simple_items
+from app.routers import admin_users, auth_routes, deletions, device_config, health, images, meters, ocr_jobs, simple_items
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
